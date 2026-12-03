@@ -11,8 +11,18 @@ import invoiceSplitter from "../assets/invoice-splitter.png";
 import docflow from "../assets/docflow.png";
 import bcvApi from "../assets/BCV-LOGO.jpg";
 import chatRealTime from "../assets/real-time-chat.png";
+import escapate from "../assets/escapate.jpg";
 
 const projects = [
+  {
+    title: "Escápate",
+    description:
+      "Marketplace that connects travelers with verified local agencies. Search tours, adventures, and unique experiences by activity, date, and departure city, with flexible cancellation.",
+    tech: ["React", "Vite", "React Router", "REST API"],
+    link: "https://www.somosescapate.com/",
+    gradient: "from-orange-500 to-amber-600",
+    image: escapate,
+  },
   {
     title: "Docflow",
     description:
