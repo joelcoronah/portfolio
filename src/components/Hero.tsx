@@ -1,6 +1,6 @@
 import { Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "./ui/button";
-import profilePhoto from "../assets/profile.png";
+import profilePhoto from "../assets/profile.webp";
 
 const Hero = () => {
   return (
@@ -16,7 +16,10 @@ const Hero = () => {
               <div className="absolute -inset-4 bg-accent/20 rounded-3xl rotate-3" />
               <img
                 src={profilePhoto}
-                alt="Joel Corona"
+                alt="Joel Corona, full-stack developer"
+                width={320}
+                height={320}
+                fetchPriority="high"
                 className="relative w-72 h-72 md:w-80 md:h-80 object-cover rounded-2xl shadow-card"
               />
             </div>

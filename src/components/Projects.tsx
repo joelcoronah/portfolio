@@ -7,10 +7,10 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "./ui/carousel";
-import invoiceSplitter from "../assets/invoice-splitter.png";
-import docflow from "../assets/docflow.png";
+import invoiceSplitter from "../assets/invoice-splitter.webp";
+import docflow from "../assets/docflow.webp";
 import bcvApi from "../assets/BCV-LOGO.jpg";
-import chatRealTime from "../assets/real-time-chat.png";
+import chatRealTime from "../assets/real-time-chat.webp";
 import escapate from "../assets/escapate.jpg";
 
 const projects = [
