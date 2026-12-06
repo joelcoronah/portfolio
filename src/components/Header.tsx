@@ -33,6 +33,14 @@ const Header = () => {
               {item.label}
             </a>
           ))}
+          <a
+            href="/programador-valencia-carabobo/"
+            hrefLang="es"
+            lang="es"
+            className="text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
+          >
+            Versión en español
+          </a>
           <Button size="sm" className="rounded-full px-4 lg:px-6" asChild>
             <a href="#contact">Contact</a>
           </Button>
@@ -66,6 +74,15 @@ const Header = () => {
                   {item.label}
                 </a>
               ))}
+              <a
+                href="/programador-valencia-carabobo/"
+                hrefLang="es"
+                lang="es"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-left text-base font-medium text-foreground hover:text-accent transition-colors py-2"
+              >
+                Versión en español
+              </a>
               <Button className="rounded-full px-6 w-fit mt-2" asChild>
                 <a href="#contact" onClick={() => setMobileMenuOpen(false)}>
                   Contact
