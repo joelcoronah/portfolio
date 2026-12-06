@@ -18,7 +18,7 @@ const Contact = () => {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
             <Button size="lg" className="rounded-full px-8 gap-2" asChild>
-              <a href="mailto:hello@example.com">
+              <a href="mailto:joelcoronah@gmail.com">
                 <Mail className="w-4 h-4" />
                 joelcoronah@gmail.com
               </a>
