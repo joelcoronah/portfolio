@@ -137,8 +137,8 @@ const testimonials = [
       "Joel posee todas las cualidades que un profesional del área debe tener a mano, es una persona dedicada, responsable, concentrada, capaz de liderar y resolver problemas por si solo, sugiere buenas ideas y tiene iniciativa siempre. Muy recomendado.",
     name: "Ansony Alvarado",
     role: "Full Stack Developer | NodeJs | NestJs | Serverless | AWS | Angular+2 | +5 years' experience",
-    avatarUrl:
-      "https://media.licdn.com/dms/image/v2/D4E03AQEqliPHtcggow/profile-displayphoto-shrink_100_100/profile-displayphoto-shrink_100_100/0/1683048057419?e=1769040000&v=beta&t=7z8JszSXnCpSXpI6bfQ5kXrbv1fhbdtzeo0eToriqcs",
+    // The LinkedIn CDN URL expired (403 as of 2026-01-22). Initials are the fallback.
+    avatarUrl: null,
   },
   {
     quote:
