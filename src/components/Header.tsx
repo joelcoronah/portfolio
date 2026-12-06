@@ -6,11 +6,6 @@ import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-    setMobileMenuOpen(false);
-  };
-
   const navItems = [
     { label: "About", id: "about" },
     { label: "Work", id: "projects" },
@@ -21,11 +16,7 @@ const Header = () => {
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       <nav className="container mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-2 md:gap-4">
         <a
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
+          href="/"
           className="font-display text-lg sm:text-xl font-semibold text-foreground flex-shrink-0"
         >
           Portfolio
@@ -34,20 +25,16 @@ const Header = () => {
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-6 lg:gap-8">
           {navItems.map((item) => (
-            <button
+            <a
               key={item.id}
-              onClick={() => scrollTo(item.id)}
+              href={`#${item.id}`}
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
               {item.label}
-            </button>
+            </a>
           ))}
-          <Button
-            size="sm"
-            onClick={() => scrollTo("contact")}
-            className="rounded-full px-4 lg:px-6"
-          >
-            Contact
+          <Button size="sm" className="rounded-full px-4 lg:px-6" asChild>
+            <a href="#contact">Contact</a>
           </Button>
         </div>
 
@@ -70,19 +57,19 @@ const Header = () => {
           <SheetContent side="right" className="w-[280px] sm:w-[300px]">
             <nav className="flex flex-col gap-6 mt-8">
               {navItems.map((item) => (
-                <button
+                <a
                   key={item.id}
-                  onClick={() => scrollTo(item.id)}
+                  href={`#${item.id}`}
+                  onClick={() => setMobileMenuOpen(false)}
                   className="text-left text-base font-medium text-foreground hover:text-accent transition-colors py-2"
                 >
                   {item.label}
-                </button>
+                </a>
               ))}
-              <Button
-                onClick={() => scrollTo("contact")}
-                className="rounded-full px-6 w-fit mt-2"
-              >
-                Contact
+              <Button className="rounded-full px-6 w-fit mt-2" asChild>
+                <a href="#contact" onClick={() => setMobileMenuOpen(false)}>
+                  Contact
+                </a>
               </Button>
             </nav>
           </SheetContent>
