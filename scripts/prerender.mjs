@@ -51,6 +51,25 @@ try {
   console.log(
     `Prerendered / (${appHtml.length} characters, ${srcs.length} images)`,
   );
+
+  const landingPath = path.resolve(
+    root,
+    "dist/programador-valencia-carabobo/index.html",
+  );
+  const landing = await readFile(landingPath, "utf8");
+  if (
+    !landing.includes('lang="es"') ||
+    !landing.includes(
+      "Programador y desarrollador full stack en Valencia, Carabobo",
+    ) ||
+    !landing.includes('hreflang="es"') ||
+    landing.includes('id="root"') ||
+    landing.includes("/src/main.tsx")
+  ) {
+    throw new Error(
+      "Spanish landing is missing from the build or was replaced by the React shell",
+    );
+  }
 } finally {
   await rm(serverDir, { recursive: true, force: true });
 }
