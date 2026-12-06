@@ -1,7 +1,7 @@
-import { useState } from "react";
 import { Badge } from "./ui/badge";
-import { Button } from "./ui/button";
+import { buttonVariants } from "./ui/button";
 import { ExternalLink } from "lucide-react";
+import { cn } from "../lib/utils";
 
 const skills = [
   "TypeScript",
@@ -186,9 +186,48 @@ const education = [
   },
 ];
 
+const ExperienceItem = ({ exp }: { exp: (typeof experience)[number] }) => (
+  <div className="relative pl-8 border-l-2 border-border hover:border-accent transition-colors">
+    <div className="absolute left-[-5px] top-1 w-2 h-2 rounded-full bg-accent" />
+    <p className="text-xs text-accent font-medium mb-1 uppercase tracking-wider">
+      {exp.period}
+    </p>
+    <h4 className="font-semibold text-foreground mb-1">{exp.title}</h4>
+    <div className="flex items-center gap-2 mb-2">
+      {exp.companyLinkedIn ? (
+        <a
+          href={exp.companyLinkedIn}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-muted-foreground text-sm hover:text-accent transition-colors flex items-center gap-1 group"
+        >
+          {exp.company}
+          <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+        </a>
+      ) : (
+        <p className="text-muted-foreground text-sm">{exp.company}</p>
+      )}
+    </div>
+    <p className="text-muted-foreground text-xs mb-2 italic">{exp.location}</p>
+    <p className="text-muted-foreground text-sm mb-3">{exp.description}</p>
+    {exp.skills && exp.skills.length > 0 && (
+      <div className="flex flex-wrap gap-2 mt-3">
+        {exp.skills.map((skill, skillIndex) => (
+          <Badge
+            key={skillIndex}
+            variant="outline"
+            className="text-xs rounded-full"
+          >
+            {skill}
+          </Badge>
+        ))}
+      </div>
+    )}
+  </div>
+);
+
 const About = () => {
-  const [showAll, setShowAll] = useState(false);
-  const displayedExperience = showAll ? experience : experience.slice(0, 5);
+  const earlierExperience = experience.slice(5);
 
   return (
     <section id="about" className="py-24 bg-card">
@@ -204,67 +243,29 @@ const About = () => {
           <div>
             <h3 className="text-lg font-semibold mb-8">Experience</h3>
             <div className="space-y-8">
-              {displayedExperience.map((exp, index) => (
-                <div
-                  key={index}
-                  className="relative pl-8 border-l-2 border-border hover:border-accent transition-colors"
-                >
-                  <div className="absolute left-[-5px] top-1 w-2 h-2 rounded-full bg-accent" />
-                  <p className="text-xs text-accent font-medium mb-1 uppercase tracking-wider">
-                    {exp.period}
-                  </p>
-                  <h4 className="font-semibold text-foreground mb-1">
-                    {exp.title}
-                  </h4>
-                  <div className="flex items-center gap-2 mb-2">
-                    {exp.companyLinkedIn ? (
-                      <a
-                        href={exp.companyLinkedIn}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-muted-foreground text-sm hover:text-accent transition-colors flex items-center gap-1 group"
-                      >
-                        {exp.company}
-                        <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                      </a>
-                    ) : (
-                      <p className="text-muted-foreground text-sm">
-                        {exp.company}
-                      </p>
-                    )}
-                  </div>
-                  <p className="text-muted-foreground text-xs mb-2 italic">
-                    {exp.location}
-                  </p>
-                  <p className="text-muted-foreground text-sm mb-3">
-                    {exp.description}
-                  </p>
-                  {exp.skills && exp.skills.length > 0 && (
-                    <div className="flex flex-wrap gap-2 mt-3">
-                      {exp.skills.map((skill, skillIndex) => (
-                        <Badge
-                          key={skillIndex}
-                          variant="outline"
-                          className="text-xs rounded-full"
-                        >
-                          {skill}
-                        </Badge>
-                      ))}
-                    </div>
-                  )}
-                </div>
+              {experience.slice(0, 5).map((exp, index) => (
+                <ExperienceItem key={index} exp={exp} />
               ))}
             </div>
-            {experience.length > 5 && (
-              <Button
-                variant="outline"
-                onClick={() => setShowAll(!showAll)}
-                className="mt-6 w-full"
-              >
-                {showAll
-                  ? "Show Less"
-                  : `Show More (${experience.length - 5} more)`}
-              </Button>
+            {earlierExperience.length > 0 && (
+              <details className="group/more flex flex-col">
+                <div className="order-1 mt-8 space-y-8">
+                  {earlierExperience.map((exp, index) => (
+                    <ExperienceItem key={index + 5} exp={exp} />
+                  ))}
+                </div>
+                <summary
+                  className={cn(
+                    buttonVariants({ variant: "outline" }),
+                    "order-2 mt-6 w-full cursor-pointer list-none [&::-webkit-details-marker]:hidden",
+                  )}
+                >
+                  <span className="group-open/more:hidden">
+                    Show More ({earlierExperience.length} more)
+                  </span>
+                  <span className="hidden group-open/more:inline">Show Less</span>
+                </summary>
+              </details>
             )}
           </div>
 
