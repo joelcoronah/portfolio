@@ -40,7 +40,7 @@ const Hero = () => {
               className="font-display text-5xl md:text-6xl lg:text-7xl font-semibold mb-4 animate-fade-up"
               style={{ animationDelay: "0.3s" }}
             >
-              Joel
+              Joel Corona
             </h1>
 
             <p
