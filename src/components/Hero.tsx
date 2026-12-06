@@ -19,7 +19,9 @@ const Hero = () => {
                 alt="Joel Corona, full-stack developer"
                 width={320}
                 height={320}
-                fetchPriority="high"
+                // React 18.3 drops the camelCase fetchPriority prop, so the
+                // attribute has to be the lowercase name the browser reads.
+                fetchpriority="high"
                 className="relative w-72 h-72 md:w-80 md:h-80 object-cover rounded-2xl shadow-card"
               />
             </div>
