@@ -1,25 +1,37 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "./ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
+import { alternatePath, homePath, useLocale } from "../i18n";
 
 const Header = () => {
+  const { locale, t } = useLocale();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [hash, setHash] = useState("");
+
+  useEffect(() => {
+    const updateHash = () => setHash(window.location.hash);
+    updateHash();
+    window.addEventListener("hashchange", updateHash);
+    return () => window.removeEventListener("hashchange", updateHash);
+  }, []);
 
   const navItems = [
-    { label: "About", id: "about" },
-    { label: "Work", id: "projects" },
-    { label: "Reviews", id: "testimonials" },
+    { label: t.nav.about, id: "about" },
+    { label: t.nav.work, id: "projects" },
+    { label: t.nav.reviews, id: "testimonials" },
   ];
+
+  const languageHref = `${alternatePath(locale)}${hash}`;
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       <nav className="container mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-2 md:gap-4">
         <a
-          href="/"
+          href={homePath(locale)}
           className="font-display text-lg sm:text-xl font-semibold text-foreground flex-shrink-0"
         >
-          Portfolio
+          {t.brand}
         </a>
 
         {/* Desktop Navigation */}
@@ -34,15 +46,15 @@ const Header = () => {
             </a>
           ))}
           <a
-            href="/programador-valencia-carabobo/"
-            hrefLang="es"
-            lang="es"
+            href={languageHref}
+            hrefLang={t.nav.languageSwitchHrefLang}
+            lang={t.nav.languageSwitchLang}
             className="text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
           >
-            Versión en español
+            {t.nav.languageSwitch}
           </a>
           <Button size="sm" className="rounded-full px-4 lg:px-6" asChild>
-            <a href="#contact">Contact</a>
+            <a href="#contact">{t.nav.contact}</a>
           </Button>
         </div>
 
@@ -53,7 +65,7 @@ const Header = () => {
               variant="ghost"
               size="icon"
               className="md:hidden flex-shrink-0"
-              aria-label="Toggle menu"
+              aria-label={t.nav.toggleMenu}
             >
               {mobileMenuOpen ? (
                 <X className="h-5 w-5" />
@@ -75,17 +87,17 @@ const Header = () => {
                 </a>
               ))}
               <a
-                href="/programador-valencia-carabobo/"
-                hrefLang="es"
-                lang="es"
+                href={languageHref}
+                hrefLang={t.nav.languageSwitchHrefLang}
+                lang={t.nav.languageSwitchLang}
                 onClick={() => setMobileMenuOpen(false)}
                 className="text-left text-base font-medium text-foreground hover:text-accent transition-colors py-2"
               >
-                Versión en español
+                {t.nav.languageSwitch}
               </a>
               <Button className="rounded-full px-6 w-fit mt-2" asChild>
                 <a href="#contact" onClick={() => setMobileMenuOpen(false)}>
-                  Contact
+                  {t.nav.contact}
                 </a>
               </Button>
             </nav>

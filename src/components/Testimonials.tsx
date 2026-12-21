@@ -27,6 +27,7 @@ import olindaLopez from "../assets/testimonials/olinda-lopez.jpg";
 import vanessaCruz from "../assets/testimonials/vanessa-cruz.jpg";
 import joelVillanueva from "../assets/testimonials/joel-villanueva.jpg";
 import victorSanchez from "../assets/testimonials/victor-sanchez.jpg";
+import { useLocale } from "../i18n";
 
 // Helper function to generate avatar initials from name
 const getInitials = (name: string): string => {
@@ -193,6 +194,7 @@ const TestimonialCard = ({
 }: {
   testimonial: (typeof testimonials)[0];
 }) => {
+  const { t } = useLocale();
   const [isExpanded, setIsExpanded] = useState(false);
   const [imageError, setImageError] = useState(false);
   const shouldTruncate = testimonial.quote.length > MAX_QUOTE_LENGTH;
@@ -216,7 +218,7 @@ const TestimonialCard = ({
             onClick={() => setIsExpanded(!isExpanded)}
             className="mt-2 h-auto p-0 text-accent hover:text-accent/80 text-sm font-medium"
           >
-            {isExpanded ? "Leer menos" : "Leer más"}
+            {isExpanded ? t.testimonials.readLess : t.testimonials.readMore}
           </Button>
         )}
       </div>
@@ -250,12 +252,14 @@ const TestimonialCard = ({
 };
 
 const Testimonials = () => {
+  const { t } = useLocale();
+
   return (
     <section id="testimonials" className="py-24 bg-card">
       <div className="container mx-auto px-6">
-        <p className="text-accent font-medium mb-3">Recommendations</p>
+        <p className="text-accent font-medium mb-3">{t.testimonials.eyebrow}</p>
         <h2 className="font-display text-4xl md:text-5xl font-semibold mb-16">
-          What People Say
+          {t.testimonials.heading}
         </h2>
 
         {/* Carousel Container */}
@@ -277,8 +281,14 @@ const Testimonials = () => {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="hidden md:flex -left-4 lg:-left-12" />
-            <CarouselNext className="hidden md:flex -right-4 lg:-right-12" />
+            <CarouselPrevious
+              className="hidden md:flex -left-4 lg:-left-12"
+              label={t.testimonials.previousSlide}
+            />
+            <CarouselNext
+              className="hidden md:flex -right-4 lg:-right-12"
+              label={t.testimonials.nextSlide}
+            />
           </Carousel>
         </div>
       </div>
