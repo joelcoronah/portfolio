@@ -1,8 +1,11 @@
 import { Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "./ui/button";
 import profilePhoto from "../assets/profile.webp";
+import { useLocale } from "../i18n/useLocale";
 
 const Hero = () => {
+  const { copy } = useLocale();
+
   return (
     <section className="min-h-screen flex items-center pt-20 pb-16">
       <div className="container mx-auto px-6">
@@ -16,7 +19,7 @@ const Hero = () => {
               <div className="absolute -inset-4 bg-accent/20 rounded-3xl rotate-3" />
               <img
                 src={profilePhoto}
-                alt="Joel Corona, full-stack developer"
+                alt={copy.hero.photoAlt}
                 width={320}
                 height={320}
                 // React 18.3 drops the camelCase fetchPriority prop, so the
@@ -33,7 +36,7 @@ const Hero = () => {
               className="text-accent font-medium mb-4 animate-fade-up"
               style={{ animationDelay: "0.2s" }}
             >
-              Hello, I'm
+              {copy.hero.greeting}
             </p>
 
             <h1
@@ -47,16 +50,14 @@ const Hero = () => {
               className="text-xl text-muted-foreground mb-2 animate-fade-up"
               style={{ animationDelay: "0.4s" }}
             >
-              Full-Stack Software Developer
+              {copy.hero.role}
             </p>
 
             <p
               className="text-muted-foreground max-w-lg mb-8 leading-relaxed animate-fade-up"
               style={{ animationDelay: "0.5s" }}
             >
-              Crafting elegant digital solutions with 7+ years of experience.
-              Passionate about clean code, intuitive UX, and building products
-              that matter.
+              {copy.hero.summary}
             </p>
 
             <div
@@ -99,7 +100,7 @@ const Hero = () => {
                 className="rounded-full card-hover"
                 asChild
               >
-                <a href="mailto:joelcoronah@gmail.com" aria-label="Email">
+                <a href="mailto:joelcoronah@gmail.com" aria-label={copy.hero.email}>
                   <Mail className="w-5 h-5" />
                 </a>
               </Button>

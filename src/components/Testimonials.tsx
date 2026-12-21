@@ -8,6 +8,7 @@ import {
   CarouselPrevious,
 } from "./ui/carousel";
 import { Button } from "./ui/button";
+import { useLocale } from "../i18n/useLocale";
 import juanLuisSequeraMartinez from "../assets/testimonials/juan-luis-sequera-martinez.jpg";
 import jesusAlpino from "../assets/testimonials/jesus-alpino.jpg";
 import nathalyPaillamillaOrtiz from "../assets/testimonials/nathaly-paillamilla-ortiz.jpg";
@@ -193,6 +194,7 @@ const TestimonialCard = ({
 }: {
   testimonial: (typeof testimonials)[0];
 }) => {
+  const { copy } = useLocale();
   const [isExpanded, setIsExpanded] = useState(false);
   const [imageError, setImageError] = useState(false);
   const shouldTruncate = testimonial.quote.length > MAX_QUOTE_LENGTH;
@@ -216,7 +218,7 @@ const TestimonialCard = ({
             onClick={() => setIsExpanded(!isExpanded)}
             className="mt-2 h-auto p-0 text-accent hover:text-accent/80 text-sm font-medium"
           >
-            {isExpanded ? "Leer menos" : "Leer más"}
+            {isExpanded ? copy.testimonials.readLess : copy.testimonials.readMore}
           </Button>
         )}
       </div>
@@ -250,12 +252,14 @@ const TestimonialCard = ({
 };
 
 const Testimonials = () => {
+  const { copy } = useLocale();
+
   return (
     <section id="testimonials" className="py-24 bg-card">
       <div className="container mx-auto px-6">
-        <p className="text-accent font-medium mb-3">Recommendations</p>
+        <p className="text-accent font-medium mb-3">{copy.testimonials.eyebrow}</p>
         <h2 className="font-display text-4xl md:text-5xl font-semibold mb-16">
-          What People Say
+          {copy.testimonials.title}
         </h2>
 
         {/* Carousel Container */}
@@ -277,8 +281,14 @@ const Testimonials = () => {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="hidden md:flex -left-4 lg:-left-12" />
-            <CarouselNext className="hidden md:flex -right-4 lg:-right-12" />
+            <CarouselPrevious
+              className="hidden md:flex -left-4 lg:-left-12"
+              label={copy.testimonials.previousSlide}
+            />
+            <CarouselNext
+              className="hidden md:flex -right-4 lg:-right-12"
+              label={copy.testimonials.nextSlide}
+            />
           </Carousel>
         </div>
       </div>

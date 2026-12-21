@@ -7,16 +7,8 @@ process.env.NODE_ENV = "production";
 const root = process.cwd();
 const serverDir = path.resolve(root, "dist/server");
 const serverEntry = path.join(serverDir, "entry-server.js");
-const templatePath = path.resolve(root, "dist/index.html");
 
-try {
-  const { render } = await import(pathToFileURL(serverEntry).href);
-  const appHtml = render("/");
-
-  if (!appHtml.includes("Joel Corona")) {
-    throw new Error("Prerendered HTML is missing the homepage content");
-  }
-
+async function assertPrerenderedImages(appHtml) {
   const srcs = [...appHtml.matchAll(/<img\b[^>]*\ssrc="([^"]+)"/g)].map(
     (match) => match[1],
   );
@@ -38,38 +30,75 @@ try {
     await access(path.resolve(root, "dist", src.slice(1)));
   }
 
+  return srcs.length;
+}
+
+async function injectPrerender(templatePath, appHtml) {
   const template = await readFile(templatePath, "utf8");
   const marker = '<div id="root"></div>';
   if (!template.includes(marker)) {
-    throw new Error('Could not find <div id="root"></div> in dist/index.html');
+    throw new Error(`Could not find <div id="root"></div> in ${templatePath}`);
   }
 
   await writeFile(
     templatePath,
     template.replace(marker, `<div id="root">${appHtml}</div>`),
   );
+}
+
+try {
+  const { render } = await import(pathToFileURL(serverEntry).href);
+
+  const englishHtml = render("/");
+  if (
+    !englishHtml.includes("Joel Corona") ||
+    !englishHtml.includes("Full-Stack Software Developer")
+  ) {
+    throw new Error("Prerendered English HTML is missing the homepage content");
+  }
+  const englishImages = await assertPrerenderedImages(englishHtml);
+  await injectPrerender(path.resolve(root, "dist/index.html"), englishHtml);
   console.log(
-    `Prerendered / (${appHtml.length} characters, ${srcs.length} images)`,
+    `Prerendered / (${englishHtml.length} characters, ${englishImages} images)`,
   );
 
-  const landingPath = path.resolve(
+  const spanishHtml = render("/programador-valencia-carabobo/");
+  if (
+    !spanishHtml.includes("Joel Corona") ||
+    !spanishHtml.includes("Hola, soy") ||
+    !spanishHtml.includes("Trayectoria y experiencia") ||
+    !spanishHtml.includes("Proyectos destacados") ||
+    !spanishHtml.includes("Lo que dicen de mí")
+  ) {
+    throw new Error("Prerendered Spanish HTML is missing the homepage content");
+  }
+  const spanishImages = await assertPrerenderedImages(spanishHtml);
+  const spanishPath = path.resolve(
     root,
     "dist/programador-valencia-carabobo/index.html",
   );
-  const landing = await readFile(landingPath, "utf8");
+  await injectPrerender(spanishPath, spanishHtml);
+
+  const spanishDocument = await readFile(spanishPath, "utf8");
   if (
-    !landing.includes('lang="es"') ||
-    !landing.includes(
-      "Programador y desarrollador full stack en Valencia, Carabobo",
+    !spanishDocument.includes('lang="es"') ||
+    !spanishDocument.includes(
+      'href="https://joelcoronah.com/programador-valencia-carabobo/"',
     ) ||
-    !landing.includes('hreflang="es"') ||
-    landing.includes('id="root"') ||
-    landing.includes("/src/main.tsx")
+    !spanishDocument.includes('hreflang="es"') ||
+    !spanishDocument.includes('hreflang="en"') ||
+    !spanishDocument.includes('hreflang="x-default"') ||
+    !spanishDocument.includes('id="root"') ||
+    spanishDocument.includes("/src/main.tsx")
   ) {
     throw new Error(
-      "Spanish landing is missing from the build or was replaced by the React shell",
+      "Spanish homepage is missing from the build or lost its SEO tags",
     );
   }
+
+  console.log(
+    `Prerendered /programador-valencia-carabobo/ (${spanishHtml.length} characters, ${spanishImages} images)`,
+  );
 } finally {
   await rm(serverDir, { recursive: true, force: true });
 }

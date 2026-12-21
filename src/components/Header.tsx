@@ -1,25 +1,34 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "./ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "./ui/sheet";
+import { useLocale } from "../i18n/useLocale";
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { copy, homePath, alternateLocale, alternatePath } = useLocale();
 
   const navItems = [
-    { label: "About", id: "about" },
-    { label: "Work", id: "projects" },
-    { label: "Reviews", id: "testimonials" },
+    { label: copy.nav.about, id: "about" },
+    { label: copy.nav.work, id: "projects" },
+    { label: copy.nav.reviews, id: "testimonials" },
   ];
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       <nav className="container mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-2 md:gap-4">
         <a
-          href="/"
+          href={homePath}
           className="font-display text-lg sm:text-xl font-semibold text-foreground flex-shrink-0"
         >
-          Portfolio
+          {copy.brand}
         </a>
 
         {/* Desktop Navigation */}
@@ -34,15 +43,15 @@ const Header = () => {
             </a>
           ))}
           <a
-            href="/programador-valencia-carabobo/"
-            hrefLang="es"
-            lang="es"
+            href={alternatePath}
+            hrefLang={alternateLocale}
+            lang={alternateLocale}
             className="text-sm text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
           >
-            Versión en español
+            {copy.nav.languageSwitch}
           </a>
           <Button size="sm" className="rounded-full px-4 lg:px-6" asChild>
-            <a href="#contact">Contact</a>
+            <a href="#contact">{copy.nav.contact}</a>
           </Button>
         </div>
 
@@ -53,7 +62,7 @@ const Header = () => {
               variant="ghost"
               size="icon"
               className="md:hidden flex-shrink-0"
-              aria-label="Toggle menu"
+              aria-label={copy.nav.toggleMenu}
             >
               {mobileMenuOpen ? (
                 <X className="h-5 w-5" />
@@ -62,7 +71,15 @@ const Header = () => {
               )}
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-[280px] sm:w-[300px]">
+          <SheetContent
+            side="right"
+            className="w-[280px] sm:w-[300px]"
+            closeLabel={copy.nav.closeMenu}
+          >
+            <SheetHeader className="sr-only">
+              <SheetTitle>{copy.nav.toggleMenu}</SheetTitle>
+              <SheetDescription>{copy.brand}</SheetDescription>
+            </SheetHeader>
             <nav className="flex flex-col gap-6 mt-8">
               {navItems.map((item) => (
                 <a
@@ -75,17 +92,17 @@ const Header = () => {
                 </a>
               ))}
               <a
-                href="/programador-valencia-carabobo/"
-                hrefLang="es"
-                lang="es"
+                href={alternatePath}
+                hrefLang={alternateLocale}
+                lang={alternateLocale}
                 onClick={() => setMobileMenuOpen(false)}
                 className="text-left text-base font-medium text-foreground hover:text-accent transition-colors py-2"
               >
-                Versión en español
+                {copy.nav.languageSwitch}
               </a>
               <Button className="rounded-full px-6 w-fit mt-2" asChild>
                 <a href="#contact" onClick={() => setMobileMenuOpen(false)}>
-                  Contact
+                  {copy.nav.contact}
                 </a>
               </Button>
             </nav>

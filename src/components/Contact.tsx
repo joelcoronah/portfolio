@@ -1,19 +1,21 @@
 import { Mail, MapPin, Linkedin, ArrowUpRight } from "lucide-react";
 import { Button } from "./ui/button";
+import { useLocale } from "../i18n/useLocale";
 
 const Contact = () => {
+  const { copy } = useLocale();
+
   return (
     <section id="contact" className="py-24">
       <div className="container mx-auto px-6">
         <div className="max-w-2xl mx-auto text-center">
-          <p className="text-accent font-medium mb-3">Get In Touch</p>
+          <p className="text-accent font-medium mb-3">{copy.contact.eyebrow}</p>
           <h2 className="font-display text-4xl md:text-5xl font-semibold mb-6">
-            Let's Work Together
+            {copy.contact.title}
           </h2>
 
           <p className="text-muted-foreground leading-relaxed mb-10">
-            I'm always open to discussing new projects, creative ideas, or
-            opportunities to be part of your vision.
+            {copy.contact.summary}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
@@ -44,7 +46,7 @@ const Contact = () => {
 
           <div className="flex items-center justify-center gap-2 text-muted-foreground">
             <MapPin className="w-4 h-4" />
-            <span>Valencia, Venezuela</span>
+            <span>{copy.contact.location}</span>
           </div>
         </div>
       </div>
