@@ -59,7 +59,7 @@ const experience = [
     companyLinkedIn: "https://www.linkedin.com/company/71896194/",
   },
   {
-    title: "Desarrollador Backend",
+    title: "Backend Developer",
     company: "IncluIT powered by Avenga",
     period: "Mar 2022 — Feb 2023 · 1 year",
     location: "Córdoba, Argentina · Remote",
@@ -192,22 +192,23 @@ const ExperienceItem = ({ exp }: { exp: (typeof experience)[number] }) => (
     <p className="text-xs text-accent font-medium mb-1 uppercase tracking-wider">
       {exp.period}
     </p>
-    <h4 className="font-semibold text-foreground mb-1">{exp.title}</h4>
-    <div className="flex items-center gap-2 mb-2">
+    <h4 className="font-semibold text-foreground mb-2">
+      {exp.title}
+      {" · "}
       {exp.companyLinkedIn ? (
         <a
           href={exp.companyLinkedIn}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-muted-foreground text-sm hover:text-accent transition-colors flex items-center gap-1 group"
+          className="text-muted-foreground font-medium hover:text-accent transition-colors inline-flex items-center gap-1 group"
         >
           {exp.company}
           <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
         </a>
       ) : (
-        <p className="text-muted-foreground text-sm">{exp.company}</p>
+        <span className="text-muted-foreground font-medium">{exp.company}</span>
       )}
-    </div>
+    </h4>
     <p className="text-muted-foreground text-xs mb-2 italic">{exp.location}</p>
     <p className="text-muted-foreground text-sm mb-3">{exp.description}</p>
     {exp.skills && exp.skills.length > 0 && (
