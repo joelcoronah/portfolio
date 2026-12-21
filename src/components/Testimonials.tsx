@@ -8,6 +8,9 @@ import {
   CarouselPrevious,
 } from "./ui/carousel";
 import { Button } from "./ui/button";
+import marceloIacobucci from "../assets/testimonials/marcelo-iacobucci.jpg";
+import manuelVillafane from "../assets/testimonials/manuel-villafane.jpg";
+import josuePatricioTamayoSanchez from "../assets/testimonials/josue-patricio-tamayo-sanchez.jpg";
 import juanLuisSequeraMartinez from "../assets/testimonials/juan-luis-sequera-martinez.jpg";
 import jesusAlpino from "../assets/testimonials/jesus-alpino.jpg";
 import nathalyPaillamillaOrtiz from "../assets/testimonials/nathaly-paillamilla-ortiz.jpg";
@@ -28,6 +31,7 @@ import vanessaCruz from "../assets/testimonials/vanessa-cruz.jpg";
 import joelVillanueva from "../assets/testimonials/joel-villanueva.jpg";
 import victorSanchez from "../assets/testimonials/victor-sanchez.jpg";
 import { useLocale } from "../i18n";
+import type { TestimonialItem } from "../i18n/types";
 
 // Helper function to generate avatar initials from name
 const getInitials = (name: string): string => {
@@ -38,161 +42,46 @@ const getInitials = (name: string): string => {
   return name.substring(0, 2).toUpperCase();
 };
 
+const testimonialAvatars: Record<string, string | null> = {
+  "marcelo-iacobucci": marceloIacobucci,
+  "manuel-villafane": manuelVillafane,
+  "josue-patricio-tamayo-sanchez": josuePatricioTamayoSanchez,
+  "juan-luis-sequera-martinez": juanLuisSequeraMartinez,
+  "jesus-alpino": jesusAlpino,
+  "nathaly-paillamilla-ortiz": nathalyPaillamillaOrtiz,
+  "maria-de-los-angeles-pichara-nazar": mariaDeLosAngelesPicharaNazar,
+  "franco-cariqueo-espinoza": francoCariqueoEspinoza,
+  "gabriela-suazo-egana": gabrielaSuazoEgana,
+  "sergio-vera": sergioVera,
+  "digna-rosa-marquez-luna": dignaRosaMarquezLuna,
+  "geraldine-herrera-garmendia": geraldineHerreraGarmendia,
+  "gabriel-alberione": gabrielAlberione,
+  "ennio-gonzalez": ennioGonzalez,
+  "marwil-campos-ortiz": marwilCamposOrtiz,
+  "francisco-herrera-petit": franciscoHerreraPetit,
+  // The LinkedIn CDN URL expired (403 as of 2026-01-22). Initials are the fallback.
+  "ansony-alvarado": null,
+  "cesar-garcia": cesarGarcia,
+  "gabriel-falcon": gabrielFalcon,
+  "olinda-lopez": olindaLopez,
+  "vanessa-cruz": vanessaCruz,
+  "joel-villanueva": joelVillanueva,
+  "victor-sanchez": victorSanchez,
+};
+
 // Maximum characters before showing "read more"
 const MAX_QUOTE_LENGTH = 200;
 
-const testimonials = [
-  {
-    quote:
-      "Una persona muy participativa, proactiva, colaboradora, tratando siempre a aplicar buenas prácticas de programación, clean code, principios SOLID. Trabajamos en TALO como full stack, y siempre se supo desenvolver en cuanto a tecnologías con reactjs, nestjs, base de datos relaciónales, automatización de procesos de despliegue.",
-    name: "Juan Luis Sequera Martínez",
-    role: "Full Stack Engineer | Typescript | NestJS | NodeJS | Express | LoopBack4 | Kotlin | Springboot | ReactJS | NextJS | MySQL | SQL server | MongoDB | GCP | AWS",
-    avatarUrl: juanLuisSequeraMartinez,
-  },
-  {
-    quote:
-      "Joel es un profesional integral, cuenta con habilidades blandas como adaptabilidad, pensamiento crítico, colaboración y trabajo en equipo los cuales acompañan sus sólidos conocimientos técnicos.",
-    name: "Jesús Alpino",
-    role: "Software Engineer | Arquitecto de Aplicaciones | Site Reliability Engineer (SRE) | Tech Lead",
-    avatarUrl: jesusAlpino,
-  },
-  {
-    quote:
-      "Joel es una persona que se compromete con los objetivos, es dinámico, asertivo y puntual para realizar las entregas. Tiene escucha activa, esto lo hacia muy elocuente en las reuniones lo cual hacia que el trabajo fuera mas efectivo para el equipo. La habilidad para aprender nuevas tecnologías ayudó mucho a Talo a mejorar los tiempos en los procesos internos. Él siempre estaba dispuesto ayudar, tiene un muy buen humor y es respetuoso.",
-    name: "Nathaly Paillamilla Ortiz",
-    role: "Ingeniera Informática | Agile | Scrum | QA | Product Owner | Ingeniera Proyecto | Transformación Digital",
-    avatarUrl: nathalyPaillamillaOrtiz,
-  },
-  {
-    quote:
-      "Joel es una profesional comprometido, honesto, responsable y preocupado de sus pares. Se destaco por su disposición a entregar los proyectos a tiempo, de excelente calidad y su capacidad para autogestionarse. Recomiendo a Joel es un excelente profesional y persona.",
-    name: "María de Los Angeles Pichara Nazar",
-    role: "Especialista en RRHH",
-    avatarUrl: mariaDeLosAngelesPicharaNazar,
-  },
-  {
-    quote:
-      "Un profesional que se preocupa de entender el problema y junto a sus habilidades de developer proponer no una si no varias formas de abordarlo, poniendo siempre al cliente al centro y entendiendo muy bien el negocio. Colaborativamente en el equipo aporta desde su expertiz y la calidez humana que lo representa. Un agrado compartir con Joel en el equipo.",
-    name: "Franco Cariqueo Espinoza",
-    role: "Product Manager | Product | Strategy | Management | Lead | Owner",
-    avatarUrl: francoCariqueoEspinoza,
-  },
-  {
-    quote:
-      "Conocí a Joel mientras trabajábamos juntos en una startup, yo como UX/Ui y él como desarrollador full stack. Joel se destaca por su habilidad para trabajar en equipo y su disposición para iterar ideas en conjunto, siempre aportando significativamente al desarrollo de nuestros diseños. Su gran conocimiento técnico, su capacidad para guiar y motivar al equipo demuestran que es un líder innato. Recomiendo ampliamente a Joel por su profesionalismo y capacidad de colaboración.",
-    name: "Gabriela Suazo Egaña",
-    role: "UX/UI Designer / UX researcher",
-    avatarUrl: gabrielaSuazoEgana,
-  },
-  {
-    quote:
-      "Joel es un excelente desarrollador, posee habilidades técnicas claras y aporta un excelente valor al desarrollo, teniendo en cuenta los pros y contras de cada solución, dando en muchas ocasiones con soluciones prácticas ante potenciales casos borde. Análisis crítico, resolución de problemas y perspectiva de propiedad en su máxima expresión. Recomendado al 100%",
-    name: "Sergio Vera",
-    role: "Fullstack Engineer at Amaris",
-    avatarUrl: sergioVera,
-  },
-  {
-    quote:
-      "Conozco a Joel desde más de 3 años y he tenido el placer de trabajar con él en varios proyectos, y empresas como lo son symlab y talo, Puedo decir sin duda que es uno de los desarrolladores más destacados que he conocido. Su capacidad para autogestionarse y liderar proyectos es impresionante, y su conocimiento en tecnologías como Nodejs/Nestjs, Serverless, Angular, React entre otras, es profundo y actualizado. Lo que más me impresiona de Joel es su compromiso con la calidad y la entrega a tiempo. Siempre está dispuesto a dar un paso extra para asegurarse de que las soluciones sean las mejores posibles para los clientes. Su capacidad para trabajar en equipo y comunicarse de manera efectiva es fundamental para el éxito de cualquier proyecto. Además, Joel es una persona honesta y dedicada que siempre está dispuesta a aprender y mejorar. Su pasión por la tecnología y su deseo de estar al día con las últimas tendencias y buenas prácticas es inspiradora. En resumen, si estás buscando un desarrollador experimentado, autodidacta y comprometido con la calidad, no dudes en considerar a Joel. Estoy seguro de que será un activo valioso para cualquier equipo o proyecto.",
-    name: "Digna rosa marquez luna",
-    role: "Technical Lead | Senior Fullstack | Ingeniera en Informática | Serverless | AWS | GCP | Node | React | +15 años de Experiencia",
-    avatarUrl: dignaRosaMarquezLuna,
-  },
-  {
-    quote:
-      "Joel consiguió excelentes resultados en el proyecto. Es un profesional muy responsable, resiliente y resolutivo. Siempre está abierto al cambio, al aprendizaje, a la mejora y esto lo ha convertido en un profesional flexible con capacidad para trabajar de forma independiente y capacidad para asumir nuevas responsabilidades.",
-    name: "Geraldine Herrera Garmendia",
-    role: "Frontend Tech Lead en Sopra Steria",
-    avatarUrl: geraldineHerreraGarmendia,
-  },
-  {
-    quote:
-      "Sin dudas recomendaría a Joe para cualquier trabajo en el que se requiere un profesional comprometido y de gran calidad humana.",
-    name: "Gabriel Alberione",
-    role: "CO-Founder & CDO at Wootic",
-    avatarUrl: gabrielAlberione,
-  },
-  {
-    quote:
-      "Joel es un programador con un nivel alto de abstracción y de resolución de problemas, tuve la oportunidad de laborar con el, en donde demostró tener un alto compromiso con la empresa, sabe trabajar en equipo y es una persona autodidacta. Siempre afronta los retos con la mejor actitud",
-    name: "Ennio González",
-    role: "Sr. Software Engineer | Prompt Engineer | NodeJs | TypeScript | NestJs | React",
-    avatarUrl: ennioGonzalez,
-  },
-  {
-    quote:
-      "Joel es un excelente desarrollador posee cualidades realmente sorprendentes para investigar y resolver problemas, también posee habilidades de comunicación y liderazgo. A la hora transmitir una idea lo hace de forma clara y precisa, puede trabajar en equipo sin ningún problema.",
-    name: "Marwil Campos Ortiz",
-    role: "Front-End Developer | Typescript | AI | Ionic | Capacitor | Angular | React | Nextjs",
-    avatarUrl: marwilCamposOrtiz,
-  },
-  {
-    quote:
-      "Joel es responsable y disciplinado como compañero de trabajo, a nivel técnico es muy diestro, tiene buena capacidad para aprender cosas nuevas en corto tiempo.",
-    name: "Francisco Herrera Petit",
-    role: "Desarrollador Full Stack SSR | WeB Dev | MERN | React | Angular | NodeJS | NestJS | NextJS | AWS | Ionic | Fullstack Developer",
-    avatarUrl: franciscoHerreraPetit,
-  },
-  {
-    quote:
-      "Joel posee todas las cualidades que un profesional del área debe tener a mano, es una persona dedicada, responsable, concentrada, capaz de liderar y resolver problemas por si solo, sugiere buenas ideas y tiene iniciativa siempre. Muy recomendado.",
-    name: "Ansony Alvarado",
-    role: "Full Stack Developer | NodeJs | NestJs | Serverless | AWS | Angular+2 | +5 years' experience",
-    // The LinkedIn CDN URL expired (403 as of 2026-01-22). Initials are the fallback.
-    avatarUrl: null,
-  },
-  {
-    quote:
-      "Estudié y trabaje con Joel Corona. En el área de la programación afronta retos continuamente otorgando respuestas y soluciones de calidad, aunado a la alta potencialidad que posee de análisis críticos, rápida adaptación y constante aprendizaje.",
-    name: "Cesar Garcia",
-    role: "Software Engineer | AWS | Serverless | NodeJS | JavaScript | Java | SQL | NoSQL",
-    avatarUrl: cesarGarcia,
-  },
-  {
-    quote:
-      "Tuve la oportunidad de estudiar junto a joel y es una persona emprededora, proactiva y competitiva, siempre con ganas de enseñar a los demás profesionales y al mismo tiempo aprender de los mismo. Siempre da lo mejor en cada trabajo que realiza, innovando y creando oportunidades donde otras personas solo ven posibles problemas.",
-    name: "Gabriel Falcon",
-    role: "Líder de software e implementación | Ing. de Telecomunicaciones",
-    avatarUrl: gabrielFalcon,
-  },
-  {
-    quote:
-      "Tuve la oportunidad de trabajar con Joel y puedo asegurar que es una persona respondable, capacitado, proactivo, comunicativo, que ofrece soluciones y mejoras en los procesos; posee excelentes habilidades en el desarrollo de software y en el trabajo en equipo. También muestra interés en adquirir conocimientos en nuevas tecnologías y crecer profesionalmente.",
-    name: "Olinda López",
-    role: "QA Engineer",
-    avatarUrl: olindaLopez,
-  },
-  {
-    quote:
-      "Joel es un excelente profesional con muy buenas habilidades para trabajar en equipo, se adapta muy rápido a los cambios y es un buen compañero de trabajo. La experiencia de trabajar con él fue satisfactoria, pude aprender varias cosas de él y sé que le gusta estar actualizado en las nuevas tecnologías todo el tiempo. Es autodidacta y está dispuesto a enseñar a otros para que nadie en el equipo se retrase. Cumple con los objetivos que se le colocan y tiene mucha creatividad en el área de Frontend. Es proactivo, responsable y tiene capacidades de liderazgo en el desarrollo de software. Le encanta php y tiene conocimientos sólidos en el área de telecomunicaciones.",
-    name: "Vanessa Cruz",
-    role: "Software Engineer @ Mercado Libre | React | Go | Javascript | Typescript | GCP | AWS | +7 años de experiencia",
-    avatarUrl: vanessaCruz,
-  },
-  {
-    quote:
-      "Luego de haber estudiado y trabajado con joel, puedo decir es una persona pro-activa, responsable y siempre en constante aprendizaje para mantenerse al día con las tendencias. Capacitado para trabajar tanto en equipo como independiente un proyectos de media y gran escala.",
-    name: "Joel Villanueva",
-    role: "FrontEnd Engineer | Angular Developer | Flutter Developer",
-    avatarUrl: joelVillanueva,
-  },
-  {
-    quote:
-      "Estudié y trabajé con Joel en varios proyectos y afirmo que es una persona proactiva, perspicaz y capaz de resolver cualquier problema que enfrente. Es un profesional muy competitivo y capacitado para trabajar en equipo o de manera independiente, además de poseer buenas habilidades en el desarrollo de software y gestión de proyectos.",
-    name: "Victor Sanchez",
-    role: "Software Engineer",
-    avatarUrl: victorSanchez,
-  },
-].map((testimonial) => ({
-  ...testimonial,
-  avatar: getInitials(testimonial.name),
-}));
+type TestimonialCardData = TestimonialItem & {
+  avatar: string;
+  avatarUrl: string | null;
+};
 
 // Component for individual testimonial card with read more functionality
 const TestimonialCard = ({
   testimonial,
 }: {
-  testimonial: (typeof testimonials)[0];
+  testimonial: TestimonialCardData;
 }) => {
   const { t } = useLocale();
   const [isExpanded, setIsExpanded] = useState(false);
@@ -208,7 +97,7 @@ const TestimonialCard = ({
       <Quote className="w-10 h-10 text-accent/20 absolute top-6 right-6" />
 
       <div className="flex-1 mb-6 relative z-10">
-        <p className="text-muted-foreground leading-relaxed">
+        <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
           "{displayQuote}"
         </p>
         {shouldTruncate && (
@@ -253,6 +142,11 @@ const TestimonialCard = ({
 
 const Testimonials = () => {
   const { t } = useLocale();
+  const testimonials = t.testimonials.items.map((testimonial) => ({
+    ...testimonial,
+    avatar: getInitials(testimonial.name),
+    avatarUrl: testimonialAvatars[testimonial.id] ?? null,
+  }));
 
   return (
     <section id="testimonials" className="py-24 bg-card">
@@ -272,9 +166,9 @@ const Testimonials = () => {
             className="w-full"
           >
             <CarouselContent className="-ml-2 md:-ml-4">
-              {testimonials.map((testimonial, index) => (
+              {testimonials.map((testimonial) => (
                 <CarouselItem
-                  key={index}
+                  key={testimonial.id}
                   className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3"
                 >
                   <TestimonialCard testimonial={testimonial} />

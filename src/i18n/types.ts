@@ -19,6 +19,13 @@ export type EducationItem = {
   institutionLinkedIn: string | null;
 };
 
+export type TestimonialItem = {
+  id: string;
+  quote: string;
+  name: string;
+  role: string;
+};
+
 export type ProjectItem = {
   title: string;
   description: string;
@@ -84,6 +91,7 @@ export type SiteContent = {
     readLess: string;
     previousSlide: string;
     nextSlide: string;
+    items: TestimonialItem[];
   };
   contact: {
     eyebrow: string;

@@ -1,4 +1,5 @@
 import { calculateExperienceYearsAndMonths } from "./duration";
+import { testimonialsEn } from "./testimonials.en";
 import type { SiteContent } from "./types";
 
 export const en: SiteContent = {
@@ -260,10 +261,11 @@ export const en: SiteContent = {
   testimonials: {
     eyebrow: "Recommendations",
     heading: "What People Say",
-    readMore: "Leer más",
-    readLess: "Leer menos",
+    readMore: "Read more",
+    readLess: "Read less",
     previousSlide: "Previous slide",
     nextSlide: "Next slide",
+    items: testimonialsEn,
   },
   contact: {
     eyebrow: "Get In Touch",
