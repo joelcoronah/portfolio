@@ -212,9 +212,21 @@ export const es: SiteContent = {
     nextSlide: "Diapositiva siguiente",
     items: [
       {
+        title: "Daloop",
+        description:
+          "Plataforma de intercambio local para regalar, truequear y prestar artículos en tu zona. Explora publicaciones en un mapa interactivo por estado y ciudad, con filtros, publicaciones, mensajería y ranking.",
+        imageAlt:
+          "Página de exploración de Daloop con publicaciones cercanas y un mapa de Carabobo",
+        tech: ["Next.js", "TypeScript", "Tailwind CSS", "Leaflet"],
+        link: "https://daloop.netlify.app/",
+        gradient: "from-sky-500 to-blue-600",
+        imageKey: "daloop",
+      },
+      {
         title: "Escápate",
         description:
           "Marketplace que conecta a viajeros con agencias locales verificadas. Busca tours, aventuras y experiencias únicas por actividad, fecha y ciudad de salida, con cancelación flexible.",
+        imageAlt: "Escápate",
         tech: ["React", "Vite", "React Router", "REST API"],
         link: "https://www.somosescapate.com/",
         gradient: "from-orange-500 to-amber-600",
@@ -224,6 +236,7 @@ export const es: SiteContent = {
         title: "Docflow",
         description:
           "Sistema integral para consultorios: agenda de citas, historiales de pacientes y seguimiento clínico. Incluye vista de calendario, gestión de pacientes y notificaciones de citas.",
+        imageAlt: "Docflow",
         tech: ["React", "Node.js", "PostgreSQL", "Railway"],
         link: "https://docflow-schedule-production.up.railway.app/",
         gradient: "from-teal-500 to-cyan-600",
@@ -233,6 +246,7 @@ export const es: SiteContent = {
         title: "Invoice Splitter",
         description:
           "Divide cuentas con cualquiera. Reparte gastos entre amigos con soporte para varias monedas, cálculo de impuestos y propinas. Incluye la tasa BCV en tiempo real.",
+        imageAlt: "Invoice Splitter",
         tech: ["React", "TypeScript", "BCV API", "Netlify"],
         link: "https://invoice-splitter.netlify.app/",
         gradient: "from-blue-500 to-purple-600",
@@ -242,6 +256,7 @@ export const es: SiteContent = {
         title: "BCV Rate API",
         description:
           "API RESTful para consultar las tasas de cambio diarias del Banco Central de Venezuela (BCV) en USD y EUR. Incluye un endpoint de health check y respuestas JSON claras.",
+        imageAlt: "BCV Rate API",
         tech: ["Node.js", "Express", "REST API", "Netlify"],
         link: "https://bcv-api.netlify.app/",
         gradient: "from-green-500 to-teal-600",
@@ -251,6 +266,7 @@ export const es: SiteContent = {
         title: "Real-Time Chat",
         description:
           "Aplicación full stack de chat en tiempo real con WebSocket. Incluye mensajería instantánea, avisos cuando un usuario se une y una interfaz moderna y adaptable.",
+        imageAlt: "Real-Time Chat",
         tech: ["WebSocket", "React", "Node.js", "Vercel"],
         link: "https://chat-real-time-mu.vercel.app/",
         gradient: "from-orange-500 to-pink-600",

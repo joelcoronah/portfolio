@@ -29,10 +29,12 @@ export type TestimonialItem = {
 export type ProjectItem = {
   title: string;
   description: string;
+  imageAlt: string;
   tech: string[];
   link: string;
   gradient: string;
   imageKey:
+    | "daloop"
     | "escapate"
     | "docflow"
     | "invoiceSplitter"

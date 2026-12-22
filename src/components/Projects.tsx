@@ -12,10 +12,12 @@ import docflow from "../assets/docflow.webp";
 import bcvApi from "../assets/BCV-LOGO.jpg";
 import chatRealTime from "../assets/real-time-chat.webp";
 import escapate from "../assets/escapate.jpg";
+import daloop from "../assets/daloop.webp";
 import { useLocale } from "../i18n";
 import type { ProjectItem } from "../i18n/types";
 
 const projectImages: Record<ProjectItem["imageKey"], string> = {
+  daloop,
   escapate,
   docflow,
   invoiceSplitter,
@@ -59,7 +61,7 @@ const Projects = () => {
                     <div className={`relative h-48 overflow-hidden`}>
                       <img
                         src={projectImages[project.imageKey]}
-                        alt={project.title}
+                        alt={project.imageAlt}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 flex items-center justify-center">
