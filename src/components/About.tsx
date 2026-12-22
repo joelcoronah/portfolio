@@ -60,8 +60,8 @@ const About = () => {
           {t.about.heading}
         </h2>
 
-        {/* Experience & Education Grid */}
-        <div className="grid lg:grid-cols-2 gap-16 mb-16">
+        {/* Experience, Education & Tech Stack */}
+        <div className="grid lg:grid-cols-2 gap-16">
           {/* Experience */}
           <div>
             <h3 className="text-lg font-semibold mb-8">{t.about.experience}</h3>
@@ -94,7 +94,7 @@ const About = () => {
             )}
           </div>
 
-          {/* Education */}
+          {/* Education, Tech Stack & summary */}
           <div>
             <h3 className="text-lg font-semibold mb-8">{t.about.education}</h3>
             <div className="space-y-8">
@@ -138,37 +138,30 @@ const About = () => {
                 </div>
               ))}
             </div>
-          </div>
-        </div>
 
-        {/* Skills Section */}
-        <div className="grid lg:grid-cols-2 gap-16">
-          {/* Left column spacer */}
-          <div></div>
+            <div className="mt-16">
+              <h3 className="text-lg font-semibold mb-8">{t.about.techStack}</h3>
+              <div className="flex flex-wrap gap-3 mb-10">
+                {t.about.skills.map((skill) => (
+                  <Badge
+                    key={skill}
+                    variant="secondary"
+                    className="text-sm py-2 px-4 rounded-full"
+                  >
+                    {skill}
+                  </Badge>
+                ))}
+              </div>
 
-          {/* Skills */}
-          <div>
-            <h3 className="text-lg font-semibold mb-8">{t.about.techStack}</h3>
-            <div className="flex flex-wrap gap-3 mb-10">
-              {t.about.skills.map((skill) => (
-                <Badge
-                  key={skill}
-                  variant="secondary"
-                  className="text-sm py-2 px-4 rounded-full"
-                >
-                  {skill}
-                </Badge>
-              ))}
-            </div>
-
-            <div className="p-8 bg-background rounded-2xl shadow-soft">
-              <p className="text-muted-foreground leading-relaxed">
-                {t.about.summaryBefore}
-                <span className="text-accent font-semibold">
-                  {t.about.summaryHighlight}
-                </span>
-                {t.about.summaryAfter}
-              </p>
+              <div className="p-8 bg-background rounded-2xl shadow-soft">
+                <p className="text-muted-foreground leading-relaxed">
+                  {t.about.summaryBefore}
+                  <span className="text-accent font-semibold">
+                    {t.about.summaryHighlight}
+                  </span>
+                  {t.about.summaryAfter}
+                </p>
+              </div>
             </div>
           </div>
         </div>
